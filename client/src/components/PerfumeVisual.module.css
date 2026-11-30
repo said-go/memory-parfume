@@ -21,6 +21,7 @@
   object-position: center 56%;
   backface-visibility: hidden;
 }
+.hasPhoto { background: #211b16; }
 
 .visual::before,
 .visual::after {

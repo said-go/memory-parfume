@@ -1,16 +1,16 @@
 :root {
   --font-display: Cormorant Garamond, Georgia, 'Times New Roman', serif;
   --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --text: #211d18;
-  --muted: #655e55;
-  --line: rgba(158, 128, 83, .18);
-  --gold-dark: #906334;
-  --milk: #fbf7f1;
-  --pearl: #f8f5ef;
-  --champagne: #eadbc2;
-  --glass: rgba(255, 255, 255, .62);
-  --glass-strong: rgba(255, 255, 255, .82);
-  --shadow: 0 22px 58px rgba(57, 48, 37, .08);
+  --text: #f5efe4;
+  --muted: #b8ada0;
+  --line: rgba(214, 172, 97, .28);
+  --gold-dark: #d8ae66;
+  --milk: #11100f;
+  --pearl: #1c1a18;
+  --champagne: #d8ae66;
+  --glass: rgba(34, 31, 28, .8);
+  --glass-strong: rgba(42, 38, 33, .96);
+  --shadow: 0 22px 58px rgba(0, 0, 0, .28);
 }
 
 * {
@@ -30,7 +30,7 @@ body {
   overflow-x: hidden;
   color: var(--text);
   font-family: var(--font-body);
-  background: var(--milk);
+  background: radial-gradient(ellipse at 72% 8%, rgba(110, 72, 34, .13), transparent 28%), #11100f;
 }
 
 #root {
@@ -47,8 +47,8 @@ body {
   transform: translateY(-140%);
   padding: 10px 14px;
   border-radius: 8px;
-  background: var(--text);
-  color: #fff;
+  background: var(--gold-dark);
+  color: #15120f;
   text-decoration: none;
   transition: transform .18s ease;
 }
@@ -70,7 +70,7 @@ button {
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid rgba(155, 122, 66, .35);
+  outline: 3px solid rgba(216, 174, 102, .7);
   outline-offset: 3px;
 }
 
@@ -95,25 +95,26 @@ main {
   justify-content: center;
   gap: 8px;
   padding: 0 18px;
-  border: 1px solid rgba(181,151,103,.28);
+  border: 1px solid var(--gold-dark);
   border-radius: 3px;
   background: transparent;
   color: var(--text);
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+  box-shadow: none;
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(65,55,42,.09);
+  background: rgba(216,174,102,.12);
+  box-shadow: 0 12px 26px rgba(0,0,0,.2);
 }
 
 .btn.primary {
-  background: #28231d;
-  color: #fff;
-  border-color: rgba(44,42,40,.95);
-  box-shadow: 0 14px 30px rgba(44,42,40,.16);
+  background: linear-gradient(135deg, #b88b43, #dfbc78);
+  color: #17130f;
+  border-color: #d8ae66;
+  box-shadow: 0 14px 30px rgba(0,0,0,.2);
 }
 
 .reveal {

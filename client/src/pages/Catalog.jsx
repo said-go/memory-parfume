@@ -48,15 +48,17 @@ export default function Catalog() {
           <h1>Каталог ароматов</h1>
           <p>Найдено: {visible.length} из {products.length}</p>
         </div>
-        <MobileFilterDrawer open={drawer} setOpen={setDrawer} filters={filters} onChange={update} />
       </div>
       <div className={styles.toolbar}>
         <SearchBar value={filters.q} onChange={(q) => update({ ...filters, q })} />
-        <SortSelect value={sort} onChange={(value) => {
-          const next = new URLSearchParams(params);
-          value === 'new' ? next.delete('sort') : next.set('sort', value);
-          setParams(next, { replace: true });
-        }} />
+        <div className={styles.toolbarActions}>
+          <MobileFilterDrawer open={drawer} setOpen={setDrawer} filters={filters} onChange={update} />
+          <SortSelect value={sort} onChange={(value) => {
+            const next = new URLSearchParams(params);
+            value === 'new' ? next.delete('sort') : next.set('sort', value);
+            setParams(next, { replace: true });
+          }} />
+        </div>
       </div>
       <ActiveFilters filters={filters} onRemove={remove} onReset={reset} />
       <div className={styles.catalogLayout}>

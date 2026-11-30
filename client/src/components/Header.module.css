@@ -7,16 +7,16 @@
   align-items: center;
   gap: 24px;
   padding: 17px clamp(20px, 4vw, 60px);
-  background: rgba(251, 247, 241, .94);
-  border-bottom: 1px solid transparent;
+  background: rgba(16, 15, 14, .94);
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
   transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
 .scrolled {
-  background: rgba(255, 252, 247, .94);
-  border-color: rgba(158, 128, 83, .16);
-  box-shadow: 0 12px 30px rgba(57, 48, 37, .055);
+  background: rgba(16, 15, 14, .97);
+  border-color: var(--line);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
 }
 
 .brand {
@@ -74,7 +74,7 @@
 
 .actions button, .contact, .mobilePanel a:last-child {
   min-height: 42px;
-  border: 1px solid rgba(158, 128, 83, .24);
+  border: 1px solid var(--line);
   border-radius: 3px;
   background: transparent;
   color: var(--text);
@@ -118,7 +118,7 @@
   display: grid;
   place-items: start center;
   padding: 88px 16px 0;
-  background: rgba(250, 247, 240, .76);
+  background: rgba(12, 11, 10, .88);
   backdrop-filter: blur(10px);
 }
 
@@ -129,9 +129,9 @@
   align-items: center;
   gap: 10px;
   padding: 13px 14px;
-  border: 1px solid rgba(158, 128, 83, .2);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255,255,255,.9);
+  background: #24211e;
   box-shadow: var(--shadow);
 }
 
@@ -140,6 +140,8 @@
   outline: 0;
   font: inherit;
   min-width: 0;
+  background: transparent;
+  color: var(--text);
 }
 
 .mobilePanel {
@@ -152,11 +154,11 @@
   gap: 6px;
   padding: 76px 22px 22px;
   isolation: isolate;
-  background: #fffaf4;
+  background: #1b1917;
   transform: translateX(105%);
   transition: transform .25s ease;
-  box-shadow: -24px 0 50px rgba(65,55,42,.12);
-  border-left: 1px solid rgba(158, 128, 83, .16);
+  box-shadow: -24px 0 50px rgba(0,0,0,.3);
+  border-left: 1px solid var(--line);
 }
 
 .mobilePanel::before {
@@ -164,8 +166,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, #fffaf4 0%, #fffaf4 100%);
+  background: #1b1917;
 }
 
 .backdrop {
@@ -173,7 +174,7 @@
   inset: 0;
   z-index: 1000;
   border: 0;
-  background: rgba(44, 42, 40, .22);
+  background: rgba(0, 0, 0, .7);
 }
 
 .mobilePanel.open {
@@ -196,7 +197,8 @@
   height: 42px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: #25221e;
+  color: var(--text);
 }
 
 @media (max-width: 900px) {
@@ -216,7 +218,7 @@
     transform: translateX(100%);
     box-shadow: none;
     border-left: 0;
-    background: #fffaf4;
+    background: #1b1917;
   }
 
   .mobilePanel.open {

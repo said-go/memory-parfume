@@ -1,10 +1,10 @@
 .card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(158,128,83,.18);
+  border: 1px solid rgba(216,174,102,.25);
   border-radius: 3px;
-  background: #fffdfa;
-  box-shadow: 0 10px 24px rgba(57,48,37,.045);
+  background: #1d1b19;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
 }
 
@@ -22,7 +22,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  border-bottom: 1px solid rgba(158,128,83,.1);
+  border-bottom: 1px solid var(--line);
 }
 .image > div { min-height: 290px; }
 
@@ -35,10 +35,10 @@
   gap: 4px;
   padding: 5px 8px;
   border-radius: 999px;
-  background: rgba(255,255,255,.82);
+  background: rgba(28,25,22,.9);
   color: var(--gold-dark);
   font-size: .72rem;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
 }
 
 .body {
@@ -72,14 +72,14 @@
 
 .body strong {
   font-size: .98rem;
-  color: #40362c;
+  color: var(--text);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translate3d(0, -4px, 0);
-    border-color: rgba(146,112,68,.28);
-    box-shadow: 0 20px 36px rgba(57,48,37,.1);
+    border-color: var(--gold-dark);
+    box-shadow: 0 20px 36px rgba(0,0,0,.28);
   }
 
   .card:hover::after {

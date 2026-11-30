@@ -385,3 +385,40 @@
   .decantVolume { font-size: 5.5rem; }
   .decantVisual .glassList { grid-template-columns: 1fr; }
 }
+
+/* Dark boutique palette shared by the catalog and the rest of the site. */
+.heroText h1 em { color: #d8ae66; }
+.heroFacts { border-color: var(--line); }
+.heroFacts span { color: var(--muted); }
+.heroFacts svg { color: var(--gold-dark); }
+.heroVisual { border: 1px solid var(--line); box-shadow: 0 32px 75px rgba(0,0,0,.35); }
+.catalogHead { position: relative; isolation: isolate; padding-block: 12px 10px; }
+.catalogHead::after { content: ''; position: absolute; z-index: -1; right: 0; top: -40px; width: 280px; height: 170px; pointer-events: none; background: radial-gradient(ellipse, rgba(165,105,47,.25), transparent 68%); }
+.toolbar { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
+.toolbarActions { display: flex; align-items: end; gap: 12px; }
+.toolbarActions > label { min-width: 220px; }
+.chips a, .three a, .benefits article, .steps article,
+.glassList, .productInfo, .notes article { background: #1d1b19; border-color: var(--line); box-shadow: none; }
+.chips a::after, .three a::after, .benefits article::after, .steps article::after { background: radial-gradient(ellipse, rgba(216,174,102,.1), transparent 62%); }
+.map { background: #1d1b19; border-color: var(--line); }
+.meta b { background: #28231e; border-color: var(--line); }
+.familySection { background: #171513; border-block: 1px solid var(--line); }
+.familyCard, .familyCard:nth-child(2), .familyCard:nth-child(3), .familyCard:nth-child(4) { color: var(--text); border: 1px solid var(--line); background: radial-gradient(circle at 80% 0%, rgba(170,108,44,.2), transparent 48%), #24201c; }
+.familyCard:nth-child(2) { background-color: #1e2420; }
+.familyCard:nth-child(3) { background-color: #2a2021; }
+.familyCard:nth-child(4) { background-color: #2d241d; }
+.familyCard::before { border-color: rgba(216,174,102,.24); box-shadow: 0 0 0 25px rgba(216,174,102,.025), 0 0 0 55px rgba(216,174,102,.015); }
+.familyCard:hover { box-shadow: 0 18px 30px rgba(0,0,0,.3); }
+.decantSection { background: #0c0b0a; }
+.decantSection :global(.btn.primary) { background: linear-gradient(135deg, #b88b43, #dfbc78); border-color: #d8ae66; color: #15120f; }
+.decantVisual { background: radial-gradient(circle at 50% 25%, rgba(223,176,105,.12), transparent 42%), #1b1815; }
+
+@media (max-width: 900px) {
+  .toolbar { grid-template-columns: 1fr; }
+  .toolbarActions { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+  .toolbarActions > label { min-width: 0; }
+}
+@media (max-width: 520px) {
+  .catalogHead::after { width: 190px; }
+  .toolbarActions { gap: 9px; }
+}

@@ -14,13 +14,13 @@
   min-height: 42px;
   border: 1px solid rgba(181,151,103,.3);
   border-radius: 999px;
-  background: rgba(255,255,255,.74);
+  background: #211e1a;
   color: var(--text);
 }
 
 .options .active {
-  background: var(--text);
-  color: #fff;
+  background: var(--gold-dark);
+  color: #15120f;
 }
 
 .wrap strong {

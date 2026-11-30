@@ -5,10 +5,8 @@
   grid-template-columns: 1.2fr .7fr 1.1fr;
   gap: 28px;
   padding: 58px clamp(16px, 4vw, 56px) 42px;
-  border-top: 1px solid rgba(158,128,83,.16);
-  background:
-    radial-gradient(ellipse at 82% 12%, rgba(234,219,194,.42), transparent 30%),
-    linear-gradient(180deg, rgba(255,252,247,.62), rgba(248,245,239,.9));
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 82% 12%, rgba(128,79,32,.16), transparent 30%), #0c0b0a;
 }
 
 .footer::before {

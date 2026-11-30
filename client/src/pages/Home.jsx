@@ -42,7 +42,7 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.heroVisual}>
-          <img src={`${import.meta.env.BASE_URL}visuals/hero-perfume.png`} alt="Флакон янтарного аромата на светлом камне" fetchPriority="high" />
+          <img src={`${import.meta.env.BASE_URL}perfumes/clive-christian-blonde-amber.jpg`} alt="Флакон Clive Christian Blonde Amber" fetchPriority="high" />
           <div className={styles.heroVisualNote}><span>Искусство выбирать</span><strong>свой аромат</strong></div>
         </div>
       </section>
