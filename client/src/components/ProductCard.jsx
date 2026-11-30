@@ -18,8 +18,8 @@ export default function ProductCard({ product }) {
       <div className={styles.body}>
         <p>{product.brand}</p>
         <Link to={productPath(product)}>{product.name}</Link>
-        <span>{dictionaries.gender[product.gender]} · {dictionaries.family[product.family]}</span>
-        <strong>от {money(product.price)}</strong>
+        {(product.gender || product.family) && <span>{[dictionaries.gender[product.gender], dictionaries.family[product.family]].filter(Boolean).join(' · ')}</span>}
+        <strong>{product.price == null ? 'Цена по запросу' : `от ${money(product.price)}`}</strong>
       </div>
     </article>
   );

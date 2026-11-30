@@ -18,7 +18,7 @@ const emptyFilters = { q: '', gender: '', family: '', brand: '', season: '', vol
 export default function Catalog() {
   const [params, setParams] = useSearchParams();
   const [drawer, setDrawer] = useState(false);
-  const sort = params.get('sort') || 'popular';
+  const sort = params.get('sort') || 'new';
   const filters = Object.keys(emptyFilters).reduce((acc, key) => ({ ...acc, [key]: params.get(key) || '' }), {});
 
   useEffect(() => setSeo({
@@ -29,7 +29,7 @@ export default function Catalog() {
   const update = (next) => {
     const nextParams = new URLSearchParams();
     Object.entries(next).forEach(([key, value]) => value && nextParams.set(key, value));
-    if (sort !== 'popular') nextParams.set('sort', sort);
+    if (sort !== 'new') nextParams.set('sort', sort);
     setParams(nextParams, { replace: true });
   };
 
@@ -54,7 +54,7 @@ export default function Catalog() {
         <SearchBar value={filters.q} onChange={(q) => update({ ...filters, q })} />
         <SortSelect value={sort} onChange={(value) => {
           const next = new URLSearchParams(params);
-          value === 'popular' ? next.delete('sort') : next.set('sort', value);
+          value === 'new' ? next.delete('sort') : next.set('sort', value);
           setParams(next, { replace: true });
         }} />
       </div>

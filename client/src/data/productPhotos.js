@@ -18,6 +18,7 @@ const photoFiles = [
 ];
 
 export function getProductPhotos(product) {
+  if (product.photo) return [`${import.meta.env.BASE_URL}perfumes/${product.photo}`];
   const numericId = Number(product.id.replace(/\D/g, '')) || 1;
   const index = (numericId - 1) % photoFiles.length;
   return [`${import.meta.env.BASE_URL}perfumes/${photoFiles[index]}`];

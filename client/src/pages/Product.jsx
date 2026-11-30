@@ -23,12 +23,13 @@ export default function Product() {
   }, [product]);
 
   useEffect(() => {
-    if (product) setVolume(product.volumes[0]);
+    if (product) setVolume(product.volumes[0] || '');
   }, [product]);
 
   if (!product) return <section className="section pageTop"><h1>Аромат не найден</h1><Link className="btn primary" to="/catalog">Вернуться в каталог</Link></section>;
 
-  const related = products.filter((item) => item.id !== product.id && (item.family === product.family || item.gender === product.gender)).slice(0, 4);
+  const related = products.filter((item) => item.id !== product.id && (item.brand === product.brand || (product.family && item.family === product.family))).slice(0, 4);
+  const hasNotes = product.topNotes.length || product.heartNotes.length || product.baseNotes.length || product.longevity;
 
   return (
     <section className="section pageTop">
@@ -40,20 +41,20 @@ export default function Product() {
           <h1>{product.name}</h1>
           <p>{product.fullDescription}</p>
           <div className={styles.meta}>
-            <b>{dictionaries.gender[product.gender]}</b>
-            <b>{dictionaries.family[product.family]}</b>
+            {product.gender && <b>{dictionaries.gender[product.gender]}</b>}
+            {product.family && <b>{dictionaries.family[product.family]}</b>}
             <b>{dictionaries.availability[product.availability]}</b>
           </div>
-          <VolumeSelector product={product} volume={volume || product.volumes[0]} onChange={setVolume} />
-          <ContactButtons productName={`${product.brand} ${product.name}`} volume={volume || product.volumes[0]} />
+          {product.volumes.length > 0 && <VolumeSelector product={product} volume={volume || product.volumes[0]} onChange={setVolume} />}
+          <ContactButtons productName={`${product.brand} ${product.name}`} volume={volume} />
         </div>
       </div>
-      <div className={styles.notes}>
+      {hasNotes && <div className={styles.notes}>
         <article><h2>Верхние ноты</h2><p>{product.topNotes.join(', ')}</p></article>
         <article><h2>Сердце</h2><p>{product.heartNotes.join(', ')}</p></article>
         <article><h2>База</h2><p>{product.baseNotes.join(', ')}</p></article>
         <article><h2>Стойкость</h2><p>{product.longevity}, шлейф: {product.sillage}</p></article>
-      </div>
+      </div>}
       <h2 className={styles.inlineTitle}>Похожие ароматы</h2>
       <ProductGrid products={related} />
     </section>

@@ -16,6 +16,7 @@ const families = [
   { key: 'floral', description: 'Нежные и выразительные' },
   { key: 'oriental', description: 'Пряные и обволакивающие' }
 ];
+const featuredSlugs = ['amouage-reflection', 'amouage-guidance', 'clive-christian-iconic-feminine', 'clive-christian-blonde-amber', 'clive-christian-matsukita'];
 
 export default function Home() {
   useEffect(() => setSeo({
@@ -48,10 +49,10 @@ export default function Home() {
 
       <ScrollReveal className="section">
         <div className={styles.sectionHead}>
-          <SectionTitle kicker="Коллекция Memory" title="Ароматы, которые хочется узнать ближе" text="Разные характеры и настроения. Начните с того, что откликается вам сегодня." />
+          <SectionTitle kicker="Новые в каталоге" title="Ароматы, которые хочется узнать ближе" text="Amouage и Clive Christian. Изучите новые позиции и уточните детали у менеджера." />
           <Link className={styles.textLink} to="/catalog">Весь каталог <ArrowRight size={18} /></Link>
         </div>
-        <ProductGrid products={products.slice().sort((a, b) => b.popularity - a.popularity).slice(0, 5)} />
+        <ProductGrid products={featuredSlugs.map((slug) => products.find((product) => product.slug === slug))} />
       </ScrollReveal>
 
       <ScrollReveal className={`${styles.familySection} section`}>

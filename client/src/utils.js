@@ -51,7 +51,7 @@ export function filterProducts(items, filters) {
     const byAvailability = !filters.availability || product.availability === filters.availability;
     const byVolume = !filters.volume || product.volumes.includes(filters.volume);
     const byNote = !filters.note || product.notes.some((note) => note.toLowerCase().includes(filters.note.toLowerCase()));
-    const byPrice = !filters.maxPrice || product.price <= Number(filters.maxPrice);
+    const byPrice = !filters.maxPrice || (product.price != null && product.price <= Number(filters.maxPrice));
 
     return byQuery && byGender && byFamily && byBrand && bySeason && byAvailability && byVolume && byNote && byPrice;
   });
@@ -59,9 +59,9 @@ export function filterProducts(items, filters) {
 
 export function sortProducts(items, sort) {
   return [...items].sort((a, b) => {
-    if (sort === 'price-asc') return a.price - b.price;
-    if (sort === 'price-desc') return b.price - a.price;
-    if (sort === 'new') return Number(b.isNew) - Number(a.isNew);
+    if (sort === 'price-asc') return (a.price ?? Infinity) - (b.price ?? Infinity);
+    if (sort === 'price-desc') return (a.price == null) - (b.price == null) || (b.price ?? 0) - (a.price ?? 0);
+    if (sort === 'new') return Number(b.isNew) - Number(a.isNew) || Number(b.id.slice(1)) - Number(a.id.slice(1));
     return b.popularity - a.popularity;
   });
 }

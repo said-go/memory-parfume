@@ -1,5 +1,16 @@
 const img = (a, b, c) => ({ a, b, c });
 
+// These entries come from owner-supplied photos. Commercial details are intentionally unset.
+const photographedProduct = (id, slug, brand, name, photo, gender = '') => ({
+  id, slug, brand, name, photo, gender, family: '',
+  description: `Аромат ${brand} ${name}. Стоимость, объём и наличие уточняйте у менеджера.`,
+  fullDescription: `Уточните у менеджера стоимость, доступный объём и наличие ${brand} ${name}.`,
+  price: null, pricesByVolume: {}, volumes: [],
+  topNotes: [], heartNotes: [], baseNotes: [], notes: [], season: [], timeOfDay: [],
+  longevity: '', sillage: '', availability: 'contact', popularity: 0, isNew: true,
+  images: img('#eee7dc', '#bfa88d', '#514234')
+});
+
 // Product data is intentionally isolated so the owner can replace demo items quickly.
 export const products = [
   {
@@ -145,12 +156,26 @@ export const products = [
     price: 3950, pricesByVolume: { '5 мл': 2050, '10 мл': 3950, '30 мл': 11000 }, volumes: ['5 мл', '10 мл', '30 мл'],
     topNotes: ['морская соль', 'лимон'], heartNotes: ['орхидея', 'нероли'], baseNotes: ['амбра', 'мускус'], notes: ['соль', 'орхидея', 'нероли', 'амбра'],
     season: ['summer'], timeOfDay: ['day', 'evening'], longevity: '6-8 часов', sillage: 'средний', availability: 'in-stock', popularity: 79, isNew: false, images: img('#edf5f6', '#a9cbd1', '#46656b')
-  }
+  },
+  photographedProduct('p019', 'amouage-reflection', 'Amouage', 'Reflection', 'amouage-reflection.jpg'),
+  photographedProduct('p020', 'amouage-decision', 'Amouage', 'Decision', 'amouage-decision.jpg'),
+  photographedProduct('p021', 'amouage-purpose-50', 'Amouage', 'Purpose 50', 'amouage-purpose-50.jpg'),
+  photographedProduct('p022', 'amouage-outlands', 'Amouage', 'Outlands', 'amouage-outlands.jpg'),
+  photographedProduct('p023', 'amouage-honour', 'Amouage', 'Honour', 'amouage-honour.jpg'),
+  photographedProduct('p024', 'amouage-guidance-46', 'Amouage', 'Guidance 46', 'amouage-guidance-46.jpg'),
+  photographedProduct('p025', 'amouage-guidance', 'Amouage', 'Guidance', 'amouage-guidance.jpg'),
+  photographedProduct('p026', 'clive-christian-iconic-masculine', 'Clive Christian', '20 Iconic Masculine', 'clive-christian-iconic-masculine.jpg', 'male'),
+  photographedProduct('p027', 'clive-christian-iconic-feminine', 'Clive Christian', '20 Iconic Feminine', 'clive-christian-iconic-feminine.jpg', 'female'),
+  photographedProduct('p028', 'clive-christian-town-and-country', 'Clive Christian', 'Town & Country', 'clive-christian-town-and-country.jpg'),
+  photographedProduct('p029', 'clive-christian-out-of-the-blue', 'Clive Christian', 'Out Of The Blue', 'clive-christian-out-of-the-blue.jpg'),
+  photographedProduct('p030', 'clive-christian-blonde-amber', 'Clive Christian', 'Blonde Amber', 'clive-christian-blonde-amber.jpg'),
+  photographedProduct('p031', 'clive-christian-1872-feminine', 'Clive Christian', '1872 Feminine', 'clive-christian-1872-feminine.jpg', 'female'),
+  photographedProduct('p032', 'clive-christian-matsukita', 'Clive Christian', 'Matsukita', 'clive-christian-matsukita.jpg')
 ];
 
 export const dictionaries = {
   gender: { male: 'Мужские', female: 'Женские', unisex: 'Унисекс' },
   family: { fresh: 'Свежие', sweet: 'Сладкие', woody: 'Древесные', floral: 'Цветочные', citrus: 'Цитрусовые', oriental: 'Восточные', leather: 'Кожаные', gourmand: 'Гурманские' },
   season: { spring: 'Весна', summer: 'Лето', autumn: 'Осень', winter: 'Зима' },
-  availability: { 'in-stock': 'В наличии', preorder: 'Под заказ', 'out-of-stock': 'Нет в наличии' }
+  availability: { 'in-stock': 'В наличии', preorder: 'Под заказ', 'out-of-stock': 'Нет в наличии', contact: 'Наличие уточняйте' }
 };
