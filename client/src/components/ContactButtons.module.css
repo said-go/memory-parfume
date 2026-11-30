@@ -52,3 +52,10 @@
   border-color: rgba(214, 41, 118, .28);
   background: rgba(255,255,255,.88);
 }
+
+.telegram svg { color: #229ed9; }
+.telegram:hover,
+.telegram:focus-visible {
+  border-color: rgba(34, 158, 217, .4);
+  background: rgba(34, 158, 217, .08);
+}

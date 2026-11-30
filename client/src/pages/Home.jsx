@@ -28,7 +28,7 @@ export default function Home() {
     <>
       <section className={`${styles.hero} section`}>
         <div className={styles.heroText}>
-          <span className={styles.heroEyebrow}>Memory · парфюмерный бутик</span>
+          <span className={styles.heroEyebrow}>Nurr.Parfum · парфюмерный бутик</span>
           <h1>Аромат, который <em>остаётся с вами</em></h1>
           <p>Откройте аромат, к которому захочется возвращаться. Выберите полный флакон или познакомьтесь с композицией в небольшом объёме.</p>
           <div className={styles.cta}>
@@ -38,7 +38,7 @@ export default function Home() {
           <div className={styles.heroFacts} aria-label="Преимущества бутика">
             <span><ShieldCheck size={18} /> Оригинальные ароматы</span>
             <span><Gift size={18} /> Удобный объём</span>
-            <span><MapPin size={18} /> Бутик в Грозном</span>
+            <span><MapPin size={18} /> Бутик в Дербенте</span>
           </div>
         </div>
         <div className={styles.heroVisual}>

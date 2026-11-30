@@ -1,18 +1,16 @@
-// Replace these demo contacts with the real boutique details before launch.
 export const boutique = {
-  name: 'Memory',
-  tagline: 'Бутик оригинальной нишевой и премиальной парфюмерии',
-  address: 'г. Грозный, проспект Путина, 28',
-  phoneDisplay: '8 963 000-16-00',
-  phoneLink: '+79630001600',
-  whatsappNumber: '79630001600',
-  whatsapp: 'https://wa.me/79630001600',
-  // Demo Instagram URL. Replace it here when the real account is ready.
-  instagram: 'https://instagram.com/memory.parfume.demo',
-  email: 'hello@memory-parfume.ru',
-  workHours: 'Ежедневно 11:00-21:00',
-  mapQuery: 'Грозный, проспект Путина, 28',
-  routeUrl: 'https://yandex.ru/maps/?text=%D0%93%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9F%D1%83%D1%82%D0%B8%D0%BD%D0%B0%2C%2028',
+  name: 'Nurr.Parfum',
+  tagline: 'Оригинальная парфюмерия и распив ароматов',
+  address: 'г. Дербент, ул. 345 ДСД, 1/8',
+  phoneDisplay: '+7 964 020-08-24',
+  phoneLink: '+79640200824',
+  whatsappNumber: '79640200824',
+  whatsapp: 'https://wa.me/79640200824',
+  instagram: 'https://www.instagram.com/nurr.parfum?jplx=NWd0NDk2ZGk0a2ds',
+  telegram: 'https://t.me/nurrparfummm',
+  workHours: '11:00–20:00',
+  mapQuery: 'Дербент, улица 345 ДСД, 1/8',
+  routeUrl: 'https://yandex.ru/maps/?text=%D0%94%D0%B5%D1%80%D0%B1%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20345%20%D0%94%D0%A1%D0%94%2C%201%2F8',
 };
 
 export const navItems = [

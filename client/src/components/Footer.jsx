@@ -19,7 +19,7 @@ export default function Footer() {
         <p><a href={`tel:${boutique.phoneLink}`}>{boutique.phoneDisplay}</a></p>
         <ContactButtons />
       </div>
-      <small>© 2026 {boutique.name}. Юридическая информация и политика конфиденциальности: демонстрационные разделы.</small>
+      <small>© 2026 {boutique.name}.</small>
     </footer>
   );
 }

@@ -10,7 +10,7 @@ import styles from './Pages.module.css';
 export default function Contacts() {
   useEffect(() => setSeo({
     title: `Контакты | ${boutique.name}`,
-    description: `Адрес, телефон, мессенджеры, почта и форма обращения бутика ${boutique.name}.`
+    description: `Адрес, телефон, WhatsApp, Telegram и Instagram бутика ${boutique.name}.`
   }), []);
 
   return (
