@@ -394,7 +394,7 @@
 .heroVisual { border: 1px solid var(--line); box-shadow: 0 32px 75px rgba(0,0,0,.35); }
 .catalogHead { position: relative; isolation: isolate; padding-block: 12px 10px; }
 .catalogHead::after { content: ''; position: absolute; z-index: -1; right: 0; top: -40px; width: 280px; height: 170px; pointer-events: none; background: radial-gradient(ellipse, rgba(165,105,47,.25), transparent 68%); }
-.toolbar { grid-template-columns: minmax(0,1fr) auto; align-items: end; }
+.toolbar { display: flex; justify-content: flex-end; align-items: end; }
 .toolbarActions { display: flex; align-items: end; gap: 12px; }
 .toolbarActions > label { min-width: 220px; }
 .chips a, .three a, .benefits article, .steps article,
@@ -414,7 +414,7 @@
 .decantVisual { background: radial-gradient(circle at 50% 25%, rgba(223,176,105,.12), transparent 42%), #1b1815; }
 
 @media (max-width: 900px) {
-  .toolbar { grid-template-columns: 1fr; }
+  .toolbar { display: block; }
   .toolbarActions { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
   .toolbarActions > label { min-width: 0; }
 }

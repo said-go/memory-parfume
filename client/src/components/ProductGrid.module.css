@@ -4,6 +4,12 @@
   gap: 10px;
 }
 
+.item { min-width: 0; }
+.item > article { height: 100%; }
+.item:nth-child(4n + 2) { transition-delay: .06s; }
+.item:nth-child(4n + 3) { transition-delay: .12s; }
+.item:nth-child(4n + 4) { transition-delay: .18s; }
+
 @media (min-width: 700px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 }

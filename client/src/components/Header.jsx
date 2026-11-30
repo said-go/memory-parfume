@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, MessageCircle, Search, X } from 'lucide-react';
+import { Menu, MessageCircle, Search, ShoppingBag, X } from 'lucide-react';
 import { boutique, navItems } from '../data/boutique.js';
+import { useCart } from '../cart/CartContext.jsx';
+import CartDrawer from './CartDrawer.jsx';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -10,6 +12,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { count, setOpen: setCartOpen } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -51,6 +54,7 @@ export default function Header() {
       </nav>
       <div className={styles.actions}>
         <button aria-label="Открыть поиск" title="Поиск" onClick={() => setSearchOpen(true)}><Search size={19} /></button>
+        <button className={styles.cartButton} aria-label={`Открыть корзину, товаров: ${count}`} title="Корзина" onClick={() => setCartOpen(true)}><ShoppingBag size={20} />{count > 0 && <span className={styles.cartCount}>{count}</span>}</button>
         <a className={`${styles.contact} ${styles.whatsappLink}`} href={boutique.whatsapp} target="_blank" rel="noreferrer" aria-label="Написать в WhatsApp"><MessageCircle size={18} />Менеджер</a>
         <button className={styles.menuBtn} aria-label="Открыть меню" title="Меню" onClick={() => setMenuOpen(true)}><Menu size={21} /></button>
       </div>
@@ -73,6 +77,7 @@ export default function Header() {
           </div>
         </>
       )}
+      <CartDrawer />
     </header>
   );
 }

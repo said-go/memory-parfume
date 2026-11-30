@@ -12,7 +12,7 @@ const photographedProduct = (id, slug, brand, name, photo, gender = '') => ({
 });
 
 // Product data is intentionally isolated so the owner can replace demo items quickly.
-export const products = [
+const allProducts = [
   {
     id: 'p001', slug: 'iris-lumiere', brand: 'Atelier de Nuit', name: 'Iris Lumiere', gender: 'female', family: 'floral',
     description: 'Пудровый ирис, шелковистая замша и чистый мускус для спокойного дневного образа.',
@@ -172,6 +172,9 @@ export const products = [
   photographedProduct('p031', 'clive-christian-1872-feminine', 'Clive Christian', '1872 Feminine', 'clive-christian-1872-feminine.jpg', 'female'),
   photographedProduct('p032', 'clive-christian-matsukita', 'Clive Christian', 'Matsukita', 'clive-christian-matsukita.jpg')
 ];
+
+// Only products with a published price are offered in the catalog.
+export const products = allProducts.filter((product) => product.price != null);
 
 export const dictionaries = {
   gender: { male: 'Мужские', female: 'Женские', unisex: 'Унисекс' },

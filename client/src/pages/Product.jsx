@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ShoppingBag } from 'lucide-react';
 import { dictionaries, products } from '../data/products.js';
 import { boutique } from '../data/boutique.js';
 import { findProduct, money, productPath, setSeo } from '../utils.js';
@@ -9,11 +10,13 @@ import ProductGallery from '../components/ProductGallery.jsx';
 import ProductGrid from '../components/ProductGrid.jsx';
 import VolumeSelector from '../components/VolumeSelector.jsx';
 import styles from './Pages.module.css';
+import { useCart } from '../cart/CartContext.jsx';
 
 export default function Product() {
   const { id } = useParams();
   const product = findProduct(id);
   const [volume, setVolume] = useState('');
+  const { addItem } = useCart();
 
   useEffect(() => {
     if (product) setSeo({
@@ -46,6 +49,7 @@ export default function Product() {
             <b>{dictionaries.availability[product.availability]}</b>
           </div>
           {product.volumes.length > 0 && <VolumeSelector product={product} volume={volume || product.volumes[0]} onChange={setVolume} />}
+          <button className="btn primary" type="button" onClick={() => addItem(product, volume || product.volumes[0])}><ShoppingBag size={19} />Добавить в корзину</button>
           <ContactButtons productName={`${product.brand} ${product.name}`} volume={volume} />
         </div>
       </div>

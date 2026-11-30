@@ -8,7 +8,6 @@ import EmptyState from '../components/EmptyState.jsx';
 import FilterPanel from '../components/FilterPanel.jsx';
 import MobileFilterDrawer from '../components/MobileFilterDrawer.jsx';
 import ProductGrid from '../components/ProductGrid.jsx';
-import SearchBar from '../components/SearchBar.jsx';
 import SortSelect from '../components/SortSelect.jsx';
 import Breadcrumbs from '../components/Breadcrumbs.jsx';
 import styles from './Pages.module.css';
@@ -50,7 +49,6 @@ export default function Catalog() {
         </div>
       </div>
       <div className={styles.toolbar}>
-        <SearchBar value={filters.q} onChange={(q) => update({ ...filters, q })} />
         <div className={styles.toolbarActions}>
           <MobileFilterDrawer open={drawer} setOpen={setDrawer} filters={filters} onChange={update} />
           <SortSelect value={sort} onChange={(value) => {

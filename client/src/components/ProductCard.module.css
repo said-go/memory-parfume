@@ -25,6 +25,7 @@
   border-bottom: 1px solid var(--line);
 }
 .image > div { min-height: 290px; }
+.image > div { transition: transform .55s cubic-bezier(.2,.75,.25,1); }
 
 .badge {
   position: absolute;
@@ -75,6 +76,10 @@
   color: var(--text);
 }
 
+.buyRow { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
+.buyRow button { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid var(--line); background: #27221d; color: var(--gold-dark); transition: transform .2s ease, background .2s ease; }
+.buyRow button:hover { transform: translateY(-2px); background: rgba(216,174,102,.16); }
+
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translate3d(0, -4px, 0);
@@ -85,6 +90,8 @@
   .card:hover::after {
     opacity: .72;
   }
+
+  .card:hover .image > div { transform: scale(1.045); }
 }
 
 @media (max-width: 520px) {
@@ -100,6 +107,8 @@
   .card::after {
     transition: none;
   }
+
+  .image > div { transition: none; }
 
   .card:hover {
     transform: none;

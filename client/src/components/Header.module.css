@@ -92,6 +92,11 @@
   padding: 0;
 }
 
+.cartButton { position: relative; }
+.cartCount { position: absolute; top: -7px; right: -7px; min-width: 19px; height: 19px; display: grid; place-items: center; padding: 0 4px; border-radius: 99px; background: var(--gold-dark); color: #17130f; font-size: .68rem; font-weight: 700; animation: countPop .25s ease both; }
+@keyframes countPop { from { transform: scale(.5); } to { transform: scale(1); } }
+.actions button:hover { border-color: var(--gold-dark); background: rgba(216,174,102,.1); }
+
 .whatsappLink svg {
   color: #25D366;
   fill: rgba(37, 211, 102, .12);

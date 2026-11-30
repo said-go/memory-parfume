@@ -16,12 +16,12 @@ const families = [
   { key: 'floral', description: 'Нежные и выразительные' },
   { key: 'oriental', description: 'Пряные и обволакивающие' }
 ];
-const featuredSlugs = ['amouage-reflection', 'amouage-guidance', 'clive-christian-iconic-feminine', 'clive-christian-blonde-amber', 'clive-christian-matsukita'];
+const featuredSlugs = ['amber-silk', 'santal-milk', 'peche-dor', 'vanilla-paper', 'magnolia-mist'];
 
 export default function Home() {
   useEffect(() => setSeo({
     title: `${boutique.name} | Премиальный каталог парфюмерии`,
-    description: `Светлый каталог премиального парфюмерного бутика ${boutique.name} с подбором ароматов, распивом и консультацией менеджера.`
+    description: `Каталог премиального парфюмерного бутика ${boutique.name} с подбором ароматов, распивом и консультацией менеджера.`
   }), []);
 
   return (
@@ -49,7 +49,7 @@ export default function Home() {
 
       <ScrollReveal className="section">
         <div className={styles.sectionHead}>
-          <SectionTitle kicker="Новые в каталоге" title="Ароматы, которые хочется узнать ближе" text="Amouage и Clive Christian. Изучите новые позиции и уточните детали у менеджера." />
+          <SectionTitle kicker="Выбор бутика" title="Ароматы, которые хочется узнать ближе" text="Откройте подборку ароматов и выберите удобный объём." />
           <Link className={styles.textLink} to="/catalog">Весь каталог <ArrowRight size={18} /></Link>
         </div>
         <ProductGrid products={featuredSlugs.map((slug) => products.find((product) => product.slug === slug))} />
