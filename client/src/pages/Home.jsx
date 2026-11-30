@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, Gift, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Gift, ShieldCheck, MapPin } from 'lucide-react';
 import { products, dictionaries } from '../data/products.js';
 import { boutique } from '../data/boutique.js';
 import { setSeo } from '../utils.js';
@@ -10,11 +10,11 @@ import BoutiqueInfo from '../components/BoutiqueInfo.jsx';
 import styles from './Pages.module.css';
 import { useEffect } from 'react';
 
-const families = ['fresh', 'sweet', 'woody', 'floral', 'citrus', 'oriental', 'leather', 'gourmand'];
-const genders = [
-  { key: 'male', title: 'Мужские', text: 'Собранные древесные, кожаные и свежие композиции.' },
-  { key: 'female', title: 'Женские', text: 'Цветочные, пудровые, гурманские и сияющие ароматы.' },
-  { key: 'unisex', title: 'Унисекс', text: 'Ноты, которые звучат свободно и зависят от кожи.' }
+const families = [
+  { key: 'woody', description: 'Тёплые и глубокие' },
+  { key: 'fresh', description: 'Лёгкие и чистые' },
+  { key: 'floral', description: 'Нежные и выразительные' },
+  { key: 'oriental', description: 'Пряные и обволакивающие' }
 ];
 
 export default function Home() {
@@ -27,66 +27,64 @@ export default function Home() {
     <>
       <section className={`${styles.hero} section`}>
         <div className={styles.heroText}>
-          <span>Премиальный парфюмерный бутик</span>
-          <h1>Ароматы, которые остаются личной памятью</h1>
-          <p>{boutique.tagline}. Помогаем выбрать флакон или небольшой объем для знакомства с композицией. Доступны как на распив так на разлив.</p>
+          <span className={styles.heroEyebrow}>Memory · парфюмерный бутик</span>
+          <h1>Аромат, который <em>остаётся с вами</em></h1>
+          <p>Откройте аромат, к которому захочется возвращаться. Выберите полный флакон или познакомьтесь с композицией в небольшом объёме.</p>
           <div className={styles.cta}>
-            <Link className="btn primary" to="/catalog">Смотреть каталог <ArrowRight size={18} /></Link>
-            <Link className="btn" to="/catalog?family=fresh">Подобрать аромат <Sparkles size={18} /></Link>
+            <Link className="btn primary" to="/catalog">Смотреть каталог</Link>
+            <Link className="btn" to="/decant">Ароматы на распив</Link>
+          </div>
+          <div className={styles.heroFacts} aria-label="Преимущества бутика">
+            <span><ShieldCheck size={18} /> Оригинальные ароматы</span>
+            <span><Gift size={18} /> Удобный объём</span>
+            <span><MapPin size={18} /> Бутик в Грозном</span>
           </div>
         </div>
-      </section>
-
-      <section className="section">
-        <SectionTitle kicker="Выбор гостей" title="Популярные ароматы" text="Композиции, к которым чаще всего возвращаются после первого знакомства." />
-        <ProductGrid products={products.slice().sort((a, b) => b.popularity - a.popularity).slice(0, 5)} />
-      </section>
-
-      <section className="section">
-        <SectionTitle kicker="Настроение" title="Подбор по звучанию" />
-        <div className={styles.chips}>
-          {families.map((family) => <Link key={family} to={`/catalog?family=${family}`}>{dictionaries.family[family]}</Link>)}
-        </div>
-      </section>
-
-      <section className="section">
-        <SectionTitle kicker="Для кого" title="Выберите направление" />
-        <div className={styles.three}>
-          {genders.map((item) => (
-            <Link key={item.key} to={`/catalog?gender=${item.key}`}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </Link>
-          ))}
+        <div className={styles.heroVisual}>
+          <img src={`${import.meta.env.BASE_URL}visuals/hero-perfume.png`} alt="Флакон янтарного аромата на светлом камне" fetchPriority="high" />
+          <div className={styles.heroVisualNote}><span>Искусство выбирать</span><strong>свой аромат</strong></div>
         </div>
       </section>
 
       <ScrollReveal className="section">
-        <div className={styles.split}>
+        <div className={styles.sectionHead}>
+          <SectionTitle kicker="Коллекция Memory" title="Ароматы, которые хочется узнать ближе" text="Разные характеры и настроения. Начните с того, что откликается вам сегодня." />
+          <Link className={styles.textLink} to="/catalog">Весь каталог <ArrowRight size={18} /></Link>
+        </div>
+        <ProductGrid products={products.slice().sort((a, b) => b.popularity - a.popularity).slice(0, 5)} />
+      </ScrollReveal>
+
+      <ScrollReveal className={`${styles.familySection} section`}>
+        <SectionTitle kicker="Найдите своё направление" title="Как звучит ваше настроение?" />
+        <div className={styles.familyGrid}>
+          {families.map((family, index) => <Link key={family.key} to={`/catalog?family=${family.key}`} className={styles.familyCard}>
+            <span className={styles.familyIndex}>0{index + 1}</span>
+            <div><h3>{dictionaries.family[family.key]}</h3><p>{family.description}</p></div>
+            <ArrowRight size={22} aria-hidden="true" />
+          </Link>)}
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal className={`${styles.decantSection} section`}>
+        <div className={`${styles.split} ${styles.decantSplit}`}>
           <div>
-            <SectionTitle kicker="Распив" title="Оригинальный аромат в удобном объеме" text="Можно начать с 5 или 10 мл, спокойно носить аромат несколько дней и решить, нужен ли полный флакон." />
-            <Link className="btn primary" to="/decant">Подробнее о распиве</Link>
+            <SectionTitle kicker="Знакомство с ароматом" title="Сначала почувствуйте. Потом решайте." text="Распив позволяет носить аромат несколько дней. Выберите 5 или 10 мл, прежде чем покупать полный флакон." />
+            <Link className="btn primary" to="/decant">Как устроен распив</Link>
           </div>
-          <div className={styles.glassList}>
+          <div className={styles.decantVisual} aria-label="Преимущества распива">
+            <span className={styles.decantVolume}>05 <small>мл</small></span>
+            <span className={styles.decantVolume}>10 <small>мл</small></span>
+            <div className={styles.glassList}>
             {['Оригинальные флаконы', 'Чистые атомайзеры', 'Бережная упаковка', 'Подбор менеджера'].map((item) => <p key={item}><BadgeCheck size={18} />{item}</p>)}
+            </div>
           </div>
         </div>
       </ScrollReveal>
 
-      <section className="section">
-        <SectionTitle kicker="Бутик" title="Тихое место для выбора своего аромата" text="Мы работаем с оригинальной парфюмерией, помогаем сравнить ноты на коже и не торопим с решением." />
-        <div className={styles.benefits}>
-          {[ShieldCheck, Sparkles, Gift, MessageCircle].map((Icon, i) => {
-            const text = ['Оригинальная продукция', 'Персональный подбор', 'Разные объемы', 'Удобная связь'][i];
-            return <article key={text}><Icon size={22} /><h3>{text}</h3></article>;
-          })}
-        </div>
-      </section>
-
-      <section className="section">
+      <ScrollReveal className="section">
         <SectionTitle kicker="Контакты" title="Адрес и связь" />
         <BoutiqueInfo />
-      </section>
+      </ScrollReveal>
     </>
   );
 }
